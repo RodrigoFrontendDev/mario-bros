@@ -1,0 +1,155 @@
+/* =========================================================
+   Figuras 3D de personajes
+   La figura mide 6.5em x 7em; el piso está en top: 7em.
+   Todo se mide en em, así la misma figura sirve en la tarjeta
+   (font-size 10px) y en la ficha grande (font-size 24px).
+   ========================================================= */
+
+:root {
+  /* Ilustraciones oficiales de los ítems (Super Mario Wiki). */
+  --art-block: url("https://mario.wiki.gallery/images/thumb/1/13/Question_Block_NSMBW_artwork.png/240px-Question_Block_NSMBW_artwork.png");
+  --art-used: url("https://mario.wiki.gallery/images/thumb/9/97/NSMBW_Empty_Block_Artwork.png/240px-NSMBW_Empty_Block_Artwork.png");
+  --art-coin: url("https://mario.wiki.gallery/images/thumb/f/f5/NSMBW_Coin_Artwork.png/240px-NSMBW_Coin_Artwork.png");
+  --art-pipe: url("https://mario.wiki.gallery/images/thumb/7/79/NSMBU_Green_Warp_Pipe_Artwork.png/240px-NSMBU_Green_Warp_Pipe_Artwork.png");
+}
+
+.stage {
+  --c: #ef4b36;
+  --t: 1.8s;
+  position: relative;
+  display: block;
+  width: 6.5em;
+  height: 7em;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2,.9,.25,1.25);
+}
+
+.fx-actor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+.fx-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.fx-fallback {
+  position: absolute;
+  left: 50%;
+  bottom: .4em;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border: .07em solid var(--c);
+  border-radius: 50%;
+  color: var(--c);
+  font-family: var(--display);
+  font-size: 3em;
+  line-height: 1;
+}
+.stage:not(.no-img) .fx-fallback,
+.stage.no-img .fx-img { display: none; }
+
+/* Base de la figura: un disco con espesor que aparece bajo los pies. */
+.fx-base {
+  position: absolute;
+  left: .55em;
+  top: 4.3em;
+  width: 5.4em;
+  height: 5.4em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 55%, #fff) 0 30%, var(--c) 31% 62%, color-mix(in srgb, var(--c) 70%, #000) 63%);
+  transform-style: preserve-3d;
+  transform: rotateX(74deg) scale(0);
+  transition: transform .45s cubic-bezier(.2,.9,.25,1.3);
+}
+.fx-base::before, .fx-base::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 50%, #000);
+  transform: translateZ(-.22em);
+}
+.fx-base::after { transform: translateZ(-.44em); box-shadow: 0 0 1.4em rgba(0,0,0,.55); }
+.stage.is-profile .fx-base { transform: rotateX(74deg) scale(1); }
+
+
+/* ---------- Utilería compartida ---------- */
+.q-block {
+  display: block;
+  width: 1.7em;
+  height: 1.7em;
+  background: var(--art-block) center / contain no-repeat;
+  filter: drop-shadow(0 .08em 0 rgba(23,21,59,.35));
+}
+.q-block.is-used { background-image: var(--art-used); }
+.q-coin {
+  display: block;
+  width: 1em;
+  height: 1.25em;
+  background: var(--art-coin) center / contain no-repeat;
+}
+
+/* Base de la figura en la ficha: un cilindro bajo, iluminado desde arriba a la derecha. */
+.fx-pedestal {
+  position: absolute;
+  left: 50%;
+  bottom: -1em;
+  width: 4.8em;
+  height: 1.55em;
+  margin-left: -2.4em;
+  border-radius: 2.4em / .55em;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--c) 45%, #000) 0%,
+    color-mix(in srgb, var(--c) 80%, #000) 30%,
+    color-mix(in srgb, var(--c) 85%, #fff) 62%,
+    color-mix(in srgb, var(--c) 60%, #000) 100%);
+  box-shadow: 0 .35em .5em -.15em rgba(23,21,59,.45);
+}
+.fx-pedestal-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.1em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 60% 35%,
+    color-mix(in srgb, var(--c) 55%, #fff) 0%,
+    color-mix(in srgb, var(--c) 85%, #fff) 55%,
+    var(--c) 100%);
+  box-shadow: inset 0 -.06em 0 rgba(255,255,255,.35), inset 0 .05em .1em rgba(0,0,0,.18);
+}
+/* Contacto: oscurece justo debajo de los pies. */
+.fx-pedestal-top::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  top: 30%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(23,21,59,.38), transparent);
+}
+/* Sombra proyectada hacia atrás a la izquierda, con la silueta del personaje. */
+.fx-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 6.5em;
+  height: 7em;
+  margin-left: -3.25em;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transform: skewX(-52deg) scaleY(.16);
+  filter: brightness(0) blur(.05em);
+  opacity: .32;
+}

@@ -214,7 +214,7 @@ const supplementalPortraits = {
   "wendy": "https://www.mariowiki.com/images/thumb/a/a7/SMB3_WendyO.Koopa.jpg/200px-SMB3_WendyO.Koopa.jpg",
   "iggy": "https://www.mariowiki.com/images/thumb/6/65/Mk8iggy.png/200px-Mk8iggy.png",
   "roy": "https://www.mariowiki.com/images/thumb/6/67/NSMBW_Roy_Artwork.png/200px-NSMBW_Roy_Artwork.png",
-  "lemmy": "https://www.mariowiki.com/images/thumb/2/25/MK8_Lemmy_Artwork.png/200px-MK8_Lemmy_Artwork.png",
+  "lemmy": "https://mario.wiki.gallery/images/thumb/f/fe/Lemmy_Koopa_NSMBU.png/240px-Lemmy_Koopa_NSMBU.png",
   "ludwig": "https://www.mariowiki.com/images/thumb/c/c8/NSMBW_Ludwig_Artwork.png/200px-NSMBW_Ludwig_Artwork.png",
   "boom-boom": "https://www.mariowiki.com/images/thumb/c/ca/MTF_Boom_Boom_artwork.png/200px-MTF_Boom_Boom_artwork.png",
   "king-k-rool": "https://www.mariowiki.com/images/thumb/0/09/K_Rool_artwork_DKC1.jpg/200px-K_Rool_artwork_DKC1.jpg",
@@ -239,8 +239,9 @@ characters.forEach((character) => {
 });
 
 
-const seriesNames = {platform:"PLATAFORMAS",kart:"KART",party:"PARTY",rpg:"RPG",sports:"DEPORTES",other:"OTROS"};
-const roleNames = {hero:"HÉROE",ally:"ALIADO",rival:"RIVAL",villain:"VILLANO",enemy:"ENEMIGO"};
+const seriesNames = {platform:"Plataformas",kart:"Kart",party:"Party",rpg:"Rol",sports:"Deportes",other:"Otros"};
+const seriesColors = {platform:"#5c94fc",kart:"#18a999",party:"#ffc531",rpg:"#9b6bdc",sports:"#22a447",other:"#c4501b"};
+const roleNames = {hero:"Héroe",ally:"Aliado",rival:"Rival",villain:"Villano",enemy:"Enemigo"};
 const gameGrid = document.getElementById("games-grid");
 const gameSearch = document.getElementById("game-search");
 const gameCount = document.getElementById("games-count");
@@ -262,23 +263,23 @@ function escapeHTML(value) {
 
 function gameCard(game) {
   const title = escapeHTML(game.title);
-  const long = game.title.length > 22 ? " long" : "";
   const art = game.art && portraits[game.art] ? `<img class="cover-figure" src="${portraits[game.art]}" alt="" loading="lazy" decoding="async">` : "";
+  const longMark = game.symbol.length > 4 ? " is-long" : "";
+  const cover = typeof gameCovers !== "undefined" && gameCovers[game.id];
+  // Si la portada oficial no carga, queda la portada ilustrada de respaldo.
+  const box = cover ? `<img class="game-box" src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-box');this.remove()">` : "";
   return `
-    <button class="game-card" type="button" data-game-id="${game.id}" aria-label="Ver información de ${title}">
-      <div class="game-cover" style="--game-a:${game.colors[0]};--game-b:${game.colors[1]}">
-        <div class="cover-top"><span>MI / ${String(game.year).slice(2)}</span><span>${escapeHTML(game.label)}</span></div>
-        <span class="cover-number">${String(game.year).slice(2)}</span>
-        <span class="cover-mark">${escapeHTML(game.symbol)}</span>
+    <button class="game-card" type="button" data-game-id="${game.id}" aria-label="${title}, ${game.year}. Ver de qué se trata">
+      <span class="game-cover${cover ? " has-box" : ""}" style="--a:${game.colors[0]};--b:${game.colors[1]}">
+        <span class="game-year">${game.year}</span>
+        ${box}
         ${art}
-        <div class="cover-title${long}">${title}</div>
-        <div class="cover-platform">${escapeHTML(game.platform)}</div>
-      </div>
-      <div class="game-info">
-        <div class="game-info-top"><span>${seriesNames[game.series]}</span><span>${game.year}</span></div>
-        <h3>${title}</h3>
-        <div class="game-info-bottom"><span>${escapeHTML(game.platform)}</span><b>↗</b></div>
-      </div>
+        <span class="game-mark${longMark}" aria-hidden="true">${escapeHTML(game.symbol)}</span>
+      </span>
+      <span class="game-body">
+        <span class="game-title">${title}</span>
+        <span class="game-meta"><span>${escapeHTML(game.platform)}</span><span class="series-tag" style="--s:${seriesColors[game.series]}">${seriesNames[game.series]}</span></span>
+      </span>
     </button>`;
 }
 
@@ -296,23 +297,40 @@ function filteredGames() {
   return list;
 }
 
+// Con orden por fecha, los juegos se agrupan por década.
+function decadeHeader(decade, count) {
+  const label = decade < 2000 ? `Años ${String(decade).slice(2)}` : `Años ${decade}`;
+  return `<div class="decade"><h3>${label}</h3><span>${count} ${count === 1 ? "juego" : "juegos"}</span></div>`;
+}
+
 function renderGames() {
   const list = filteredGames();
-  gameGrid.innerHTML = list.map(gameCard).join("");
-  gameCount.textContent = `${list.length} DE ${games.length} JUEGOS ENCONTRADOS`;
+  const byDate = document.getElementById("game-sort").value !== "az";
+  if (byDate) {
+    const counts = {};
+    list.forEach((game) => { const d = Math.floor(game.year / 10) * 10; counts[d] = (counts[d] || 0) + 1; });
+    let current = null;
+    gameGrid.innerHTML = list.map((game) => {
+      const decade = Math.floor(game.year / 10) * 10;
+      const header = decade !== current ? decadeHeader(decade, counts[decade]) : "";
+      current = decade;
+      return header + gameCard(game);
+    }).join("");
+  } else {
+    gameGrid.innerHTML = list.map(gameCard).join("");
+  }
+  gameCount.textContent = list.length === games.length
+    ? `${games.length} juegos en el archivo`
+    : `${list.length} de ${games.length} juegos`;
   gamesEmpty.hidden = list.length > 0;
   document.getElementById("archive-game-total").textContent = String(games.length);
 }
 
-function characterOption(character, index) {
-  const portrait = character.portrait
-    ? `<img src="${character.portrait}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">`
-    : "";
-  const fallback = `<span class="character-thumb-fallback" ${character.portrait ? "hidden" : ""}>${escapeHTML(character.symbol)}</span>`;
+function characterOption(character) {
   const selected = character.id === activeCharacterId;
   return `
     <button class="character-option${selected ? " is-selected" : ""}" type="button" data-character-id="${character.id}" aria-pressed="${selected}" aria-label="Ver ficha de ${escapeHTML(character.name)}" style="--character-color:${character.color}">
-      <span class="character-thumb">${portrait}${fallback}</span>
+      <span class="character-thumb">${stageMarkup(character)}</span>
       <span class="character-option-name">${escapeHTML(character.name)}</span>
       <span class="character-option-type">${roleNames[character.role]}</span>
     </button>`;
@@ -330,47 +348,90 @@ function filteredCharacters() {
 function renderCharacters() {
   const list = filteredCharacters();
   characterGrid.innerHTML = list.map((character) => characterOption(character)).join("");
-  characterCount.textContent = `${list.length} PERSONAJES`;
+  characterCount.textContent = list.length === characters.length
+    ? `${characters.length} personajes`
+    : `${list.length} de ${characters.length} personajes`;
   charactersEmpty.hidden = list.length > 0;
   document.getElementById("archive-character-total").textContent = String(characters.length);
 }
 
+const profileArt = document.querySelector(".profile-art");
+const profileScene = document.getElementById("profile-scene");
 function selectCharacter(id) {
   const character = characters.find((item) => item.id === id);
   if (!character) return;
   activeCharacterId = id;
-  const image = document.getElementById("profile-image");
-  const initials = document.getElementById("profile-initials");
   document.getElementById("profile-role").textContent = character.roleLabel;
   document.getElementById("profile-name").textContent = character.name;
   document.getElementById("profile-bio").textContent = character.bio;
   document.getElementById("profile-debut").textContent = character.first;
   document.getElementById("profile-year").textContent = character.year;
-  document.querySelector(".profile-art").style.setProperty("--profile-color", character.color);
-  initials.textContent = character.symbol;
-  initials.style.color = character.color;
-  if (character.portrait) {
-    image.onerror = () => { image.hidden = true; initials.hidden = false; };
-    image.onload = () => { image.hidden = false; initials.hidden = true; };
-    image.referrerPolicy = "no-referrer";
-    image.src = character.portrait;
-    image.alt = character.name;
-    image.hidden = false;
-    initials.hidden = true;
-  } else {
-    image.hidden = true;
-    image.removeAttribute("src");
-    initials.hidden = false;
-  }
-  renderCharacters();
+  document.getElementById("character-profile").style.setProperty("--profile-color", character.color);
+  profileScene.innerHTML = stageMarkup(character, { profile: true });
+  characterGrid.querySelectorAll(".character-option").forEach((option) => {
+    const selected = option.dataset.characterId === id;
+    option.classList.toggle("is-selected", selected);
+    option.setAttribute("aria-pressed", String(selected));
+  });
 }
 
-function openGame(id) {
+// Tráiler oficial: se carga recién cuando se pide, dentro de la ficha del juego.
+let dialogTrailer = null;
+
+function stopTrailer() {
+  const art = document.getElementById("dialog-game-art");
+  art.querySelector(".dialog-video")?.remove();
+  art.classList.remove("is-playing");
+}
+
+function playTrailer() {
+  if (!dialogTrailer) return;
+  const art = document.getElementById("dialog-game-art");
+  stopTrailer();
+  const params = new URLSearchParams({ autoplay: "1", rel: "0", modestbranding: "1", playsinline: "1" });
+  if (dialogTrailer.start) params.set("start", String(dialogTrailer.start));
+  const frame = document.createElement("iframe");
+  frame.className = "dialog-video";
+  frame.src = `https://www.youtube-nocookie.com/embed/${dialogTrailer.id}?${params}`;
+  frame.title = `Tráiler oficial de ${document.getElementById("dialog-game-title").textContent}`;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  // YouTube necesita saber desde qué sitio se reproduce; la página en general no envía referrer.
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  art.append(frame);
+  art.classList.add("is-playing");
+}
+
+function openGame(id, { video = false, start } = {}) {
   const game = games.find((item) => item.id === id);
   if (!game) return;
+  stopTrailer();
+  const trailer = typeof gameTrailers !== "undefined" && gameTrailers[game.id];
+  dialogTrailer = trailer ? { id: trailer.id, start: start ?? trailer.start } : null;
+  document.getElementById("dialog-video-actions").hidden = !trailer;
+  if (trailer) document.getElementById("dialog-video-link").href = `https://www.youtube.com/watch?v=${trailer.id}${dialogTrailer.start ? `&t=${dialogTrailer.start}s` : ""}`;
   const art = document.getElementById("dialog-game-art");
   art.style.setProperty("--game-a",game.colors[0]);
   art.style.setProperty("--game-b",game.colors[1]);
+  const figure = document.getElementById("dialog-game-figure");
+  const box = document.getElementById("dialog-game-box");
+  const cover = typeof gameCovers !== "undefined" && gameCovers[game.id];
+  art.classList.toggle("has-box", Boolean(cover));
+  if (cover) {
+    box.src = cover;
+    box.alt = `Portada de ${game.title}`;
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+    box.removeAttribute("src");
+  }
+  if (game.art && portraits[game.art]) {
+    figure.src = portraits[game.art];
+    figure.hidden = false;
+  } else {
+    figure.hidden = true;
+    figure.removeAttribute("src");
+  }
   document.getElementById("dialog-game-year").textContent = game.year;
   document.getElementById("dialog-game-symbol").textContent = game.symbol;
   document.getElementById("dialog-game-title").textContent = game.title;
@@ -379,6 +440,7 @@ function openGame(id) {
   document.getElementById("dialog-game-series").textContent = seriesNames[game.series];
   if (typeof gameDialog.showModal === "function") gameDialog.showModal();
   else gameDialog.setAttribute("open","");
+  if (video) playTrailer();
 }
 
 document.getElementById("game-filters").addEventListener("click", (event) => {
@@ -426,8 +488,58 @@ gameGrid.addEventListener("click", (event) => {
 });
 characterGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-character-id]");
-  if (button) selectCharacter(button.dataset.characterId);
+  if (!button) return;
+  selectCharacter(button.dataset.characterId);
+  // En pantallas angostas la ficha queda arriba de la grilla: la traemos a la vista.
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    document.getElementById("character-profile").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 });
+
+document.getElementById("dialog-play").addEventListener("click", playTrailer);
+gameDialog.addEventListener("close", stopTrailer);
+
+bindTilt(characterGrid, ".character-option", 14);
+bindTilt(gameGrid, ".game-card", 7);
+bindTilt(document.querySelector(".hero"), null, 0);
+bindTilt(profileArt, null, 0); // solo para --px/--py: profundidad en la ficha
+
+// Inicio: Mario parado bajo los bloques; cada bloque golpeado suelta una moneda.
+// Mario de la portada: quieto en el aire, saltando de costado hacia el tubo (ilustración oficial).
+const HERO_MARIO = "https://mario.wiki.gallery/images/thumb/0/0d/SMBW_Mario_Jump.png/360px-SMBW_Mario_Jump.png";
+document.getElementById("hero-figure").innerHTML = `<img class="hero-mario" src="${HERO_MARIO}" alt="" decoding="async" referrerpolicy="no-referrer">`;
+
+function restartClass(element, name) {
+  element.classList.remove(name);
+  void element.offsetWidth;
+  element.classList.add(name);
+}
+
+function hitBlock(block) {
+  document.getElementById("hero-hint").classList.add("is-done");
+  restartClass(block, "is-hit");
+  if (block.classList.contains("is-used")) return;
+  restartClass(block.querySelector(".hero-coin"), "is-hit");
+  block.classList.add("is-used");
+  addCoin();
+  setTimeout(() => block.classList.remove("is-used"), 2600);
+}
+
+document.querySelectorAll(".hero-q").forEach((block) => block.addEventListener("click", () => hitBlock(block)));
+
+// La barra superior marca la sección que se está viendo.
+const navLinks = [...document.querySelectorAll(".hud-nav a")];
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) => link.setAttribute("aria-current", String(link.dataset.section === entry.target.id)));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["juegos", "personajes", "archivo"].forEach((id) => sectionObserver.observe(document.getElementById(id)));
+const heroObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) navLinks.forEach((link) => link.setAttribute("aria-current", "false"));
+}, { rootMargin: "-45% 0px -50% 0px" });
+heroObserver.observe(document.querySelector(".hero"));
 
 document.getElementById("menu-toggle").addEventListener("click", (event) => {
   const button = event.currentTarget;
@@ -436,7 +548,7 @@ document.getElementById("menu-toggle").addEventListener("click", (event) => {
   button.setAttribute("aria-label",expanded ? "Abrir menú" : "Cerrar menú");
   document.getElementById("main-nav").classList.toggle("is-open",!expanded);
 });
-document.querySelectorAll(".main-nav a").forEach((link) => {
+document.querySelectorAll(".hud-nav a").forEach((link) => {
   link.addEventListener("click",() => {
     document.getElementById("menu-toggle").setAttribute("aria-expanded","false");
     document.getElementById("menu-toggle").setAttribute("aria-label","Abrir menú");

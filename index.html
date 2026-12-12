@@ -3,211 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171b24">
-  <meta name="description" content="Un archivo interactivo del universo Mario: explorá juegos, personajes y sus primeras apariciones.">
-  <title>Mario Index — Archivo del Reino Champiñón</title>
+  <meta name="theme-color" content="#17153b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Un archivo de fan del universo Mario: explorá más de cien juegos, conocé a sus personajes y descubrí dónde apareció cada uno por primera vez.">
+  <title>Mario Index: juegos y personajes del Reino Champiñón</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Nunito:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/normalize.css">
   <link rel="stylesheet" href="estilos/style.css">
+  <link rel="stylesheet" href="estilos/fx.css">
 </head>
 <body>
-  <a class="skip-link" href="#juegos">Saltar al catálogo</a>
+  <a class="skip-link" href="#juegos">Saltar a los juegos</a>
 
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Mario Index, inicio">
-      <span class="brand-mark">M<span>!</span></span>
-      <span class="brand-name">MARIO <b>INDEX</b><small>THE MUSHROOM KINGDOM ARCHIVE</small></span>
+  <header class="hud">
+    <a class="brand" href="#inicio" aria-label="Mario Index, volver al inicio">
+      <span class="brand-block q-block" aria-hidden="true"><b>?</b></span>
+      <span class="brand-name">Mario Index</span>
     </a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
-      <span></span><span></span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-      <a href="#juegos">Juegos</a>
-      <a href="#personajes">Personajes</a>
-      <a href="#archivo">El archivo</a>
+    <nav class="hud-nav" id="main-nav" aria-label="Secciones">
+      <a href="#juegos" data-section="juegos">Juegos</a>
+      <a href="#personajes" data-section="personajes">Personajes</a>
+      <a href="#archivo" data-section="archivo">El archivo</a>
     </nav>
-    <div class="header-side"><span class="status-dot"></span> ARCHIVO ABIERTO <b>1981—2026</b></div>
+    <div class="coin-counter" id="coin-counter" title="Monedas que juntaste golpeando bloques">
+      <span class="q-coin" aria-hidden="true"></span>
+      <span class="coin-label">×&nbsp;<b id="coin-count">00</b><span class="visually-hidden"> monedas</span></span>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main id="inicio">
+    <!-- Inicio: un tramo de nivel con bloques que se pueden golpear -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-grid"></div>
+      <div class="cloud cloud-a" aria-hidden="true"></div>
+      <div class="cloud cloud-b" aria-hidden="true"></div>
+      <div class="cloud cloud-c" aria-hidden="true"></div>
+
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> UN UNIVERSO EN CONSTANTE EXPANSIÓN</p>
-        <h1 id="hero-title">EL MUNDO<br>ES MÁS GRANDE<br>DE LO QUE <em>CREÉS.</em></h1>
-        <p class="hero-intro">Más de cuatro décadas de aventuras, mundos imposibles y personajes inolvidables. Explorá la historia de Mario, juego por juego, personaje por personaje.</p>
+        <h1 id="hero-title">45 años saltando de mundo en mundo.</h1>
+        <p class="hero-intro">Un archivo de fan con los juegos y personajes del universo Mario. Buscá un título, filtrá por saga o elegí un personaje para ver dónde apareció por primera vez.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#juegos">EXPLORAR JUEGOS <span>↘</span></a>
-          <a class="text-link" href="#personajes">CONOCER AL ELENCO <span>↗</span></a>
+          <a class="btn btn-gold" href="#juegos">Explorar los juegos</a>
+          <a class="btn btn-ghost" href="#personajes">Conocer a los personajes</a>
         </div>
-        <div class="hero-footnote"><span>DESDE</span><strong>1981</strong><span>Y SIGUIENDO</span></div>
       </div>
-      <div class="hero-art" aria-label="Ilustraciones de personajes del universo Mario">
-        <div class="hero-art-frame">
-          <div class="art-sticker sticker-star">★</div>
-          <div class="art-sticker sticker-level">WORLD<br><b>1—1</b></div>
-          <div class="art-circle"></div>
-          <img class="hero-bowser" src="https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/Marketing/mIgD42QBmpzD4gE5jvZ209LSevumbPiS8VyXfbGH9907X4EoUyE7QAx5ROGsaQrp/characters/character-bowser" alt="" fetchpriority="high">
-          <img class="hero-mario" src="https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/Marketing/mIgD42QBmpzD4gE5jvZ209LSevumbPiS8VyXfbGH9907X4EoUyE7QAx5ROGsaQrp/characters/character-mario" alt="Mario">
-          <img class="hero-yoshi" src="https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_1.5/Marketing/mIgD42QBmpzD4gE5jvZ209LSevumbPiS8VyXfbGH9907X4EoUyE7QAx5ROGsaQrp/characters/character-yoshi" alt="" loading="lazy">
-          <div class="hero-caption"><span>MARIO INDEX</span><b>THE MUSHROOM KINGDOM</b><span>EST. 1981</span></div>
+
+      <div class="hero-world" id="hero-world">
+        <p class="hero-hint" id="hero-hint">Golpeá un bloque</p>
+        <div class="hero-blocks">
+          <button class="hero-q" type="button" data-slot="0" aria-label="Golpear el primer bloque y sumar una moneda"><span class="hero-coin q-coin" aria-hidden="true"></span><span class="hero-q-face q-block" aria-hidden="true"></span></button>
+          <button class="hero-q" type="button" data-slot="1" aria-label="Golpear el segundo bloque y sumar una moneda"><span class="hero-coin q-coin" aria-hidden="true"></span><span class="hero-q-face q-block" aria-hidden="true"></span></button>
+          <button class="hero-q" type="button" data-slot="2" aria-label="Golpear el tercer bloque y sumar una moneda"><span class="hero-coin q-coin" aria-hidden="true"></span><span class="hero-q-face q-block" aria-hidden="true"></span></button>
         </div>
-        <div class="hero-art-note"><span>↑</span> UN VIAJE A TRAVÉS DE GENERACIONES</div>
+        <div class="hero-figure" id="hero-figure" aria-hidden="true"></div>
+        <div class="hero-pipe" aria-hidden="true"></div>
       </div>
-      <div class="hero-bottomline"><span>PLATAFORMAS · KART · RPG · PARTY · DEPORTES</span><span>SCROLL PARA DESCUBRIR <b>↓</b></span></div>
+
+      <div class="ground" aria-hidden="true"></div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track">
-      <span>IT'S-A ME, MARIO!</span><i>✳</i><span>POWER UP YOUR KNOWLEDGE</span><i>✳</i><span>WELCOME TO THE KINGDOM</span><i>✳</i><span>IT'S-A ME, MARIO!</span><i>✳</i><span>POWER UP YOUR KNOWLEDGE</span><i>✳</i>
-    </div></div>
+    <!-- Juegos -->
+    <section class="games" id="juegos" aria-labelledby="games-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="games-title">Todos los juegos</h2>
+          <p>Desde el arcade de 1981 hasta Nintendo Switch 2: la serie principal y las sagas que nacieron alrededor de Mario. Tocá un juego para leer de qué se trata.</p>
+        </header>
 
-    <section class="games-section section-wrap" id="juegos" aria-labelledby="games-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">LA COLECCIÓN</p>
-          <h2 id="games-title">ELEGÍ TU<br><em>PRÓXIMA AVENTURA.</em></h2>
-        </div>
-        <p class="section-description">De las primeras pantallas arcade a las aventuras en mundos abiertos. Un recorrido por los títulos principales y las grandes sagas que nacieron alrededor de Mario.</p>
-      </div>
-
-      <div class="games-toolbar">
-        <label class="search-box" for="game-search">
-          <span aria-hidden="true">⌕</span>
-          <input id="game-search" type="search" placeholder="Buscar un juego..." autocomplete="off">
-          <kbd>/</kbd>
-        </label>
-        <div class="filter-row" id="game-filters" aria-label="Filtrar juegos">
-          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">TODOS</button>
-          <button class="filter-chip" type="button" data-filter="platform" aria-pressed="false">PLATAFORMAS</button>
-          <button class="filter-chip" type="button" data-filter="kart" aria-pressed="false">KART</button>
-          <button class="filter-chip" type="button" data-filter="party" aria-pressed="false">PARTY</button>
-          <button class="filter-chip" type="button" data-filter="rpg" aria-pressed="false">RPG</button>
-          <button class="filter-chip" type="button" data-filter="sports" aria-pressed="false">DEPORTES</button>
-          <button class="filter-chip" type="button" data-filter="other" aria-pressed="false">OTROS</button>
-        </div>
-      </div>
-
-      <div class="catalog-meta">
-        <span id="games-count" aria-live="polite">CARGANDO COLECCIÓN...</span>
-        <label class="sort-control" for="game-sort">ORDENAR
-          <select id="game-sort">
-            <option value="newest">MÁS RECIENTES</option>
-            <option value="oldest">MÁS ANTIGUOS</option>
-            <option value="az">A — Z</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="games-grid" id="games-grid"></div>
-      <div class="empty-state" id="games-empty" hidden>
-        <span>?</span><b>NO ENCONTRAMOS ESE JUEGO.</b><p>Probá con otro nombre o cambiá el filtro.</p>
-        <button class="filter-chip" id="clear-game-search" type="button">LIMPIAR BÚSQUEDA</button>
-      </div>
-      <p class="catalog-footnote">El catálogo reúne entregas representativas de la serie principal y sus sagas derivadas. Los años corresponden al primer lanzamiento.</p>
-    </section>
-
-    <section class="character-section" id="personajes" aria-labelledby="characters-title">
-      <div class="character-section-inner">
-        <div class="section-heading character-heading">
-          <div>
-            <p class="section-kicker section-kicker-light">EL ELENCO</p>
-            <h2 id="characters-title">CARA A CARA<br><em>CON EL REINO.</em></h2>
-          </div>
-          <p class="section-description">Héroes, rivales, aliados y criaturas que hicieron de cada aventura algo único. Elegí un personaje para descubrir quién es y dónde apareció por primera vez.</p>
-        </div>
-
-        <div class="character-tools">
-          <label class="search-box character-search" for="character-search">
-            <span aria-hidden="true">⌕</span>
-            <input id="character-search" type="search" placeholder="Buscar personaje..." autocomplete="off">
-            <kbd>/</kbd>
+        <div class="toolbar">
+          <label class="search" for="game-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <span class="visually-hidden">Buscar un juego</span>
+            <input id="game-search" type="search" placeholder="Buscar por nombre, consola o año" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
           </label>
-          <div class="filter-row character-filters" id="character-filters" aria-label="Filtrar personajes">
-            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">TODOS</button>
-            <button class="filter-chip" type="button" data-filter="hero" aria-pressed="false">HÉROES</button>
-            <button class="filter-chip" type="button" data-filter="ally" aria-pressed="false">ALIADOS</button>
-            <button class="filter-chip" type="button" data-filter="rival" aria-pressed="false">RIVALES</button>
-            <button class="filter-chip" type="button" data-filter="villain" aria-pressed="false">VILLANOS</button>
-            <button class="filter-chip" type="button" data-filter="enemy" aria-pressed="false">ENEMIGOS</button>
+          <div class="chips" id="game-filters" role="group" aria-label="Filtrar por saga">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" data-filter="platform" aria-pressed="false" style="--chip:#5c94fc">Plataformas</button>
+            <button class="chip" type="button" data-filter="kart" aria-pressed="false" style="--chip:#18a999">Kart</button>
+            <button class="chip" type="button" data-filter="party" aria-pressed="false" style="--chip:#ffc531">Party</button>
+            <button class="chip" type="button" data-filter="rpg" aria-pressed="false" style="--chip:#9b6bdc">Rol</button>
+            <button class="chip" type="button" data-filter="sports" aria-pressed="false" style="--chip:#22a447">Deportes</button>
+            <button class="chip" type="button" data-filter="other" aria-pressed="false" style="--chip:#c4501b">Otros</button>
           </div>
         </div>
 
-        <div class="character-layout">
-          <div class="character-selector">
-            <div class="character-selector-head">
-              <span>SELECCIONÁ UN PERSONAJE</span>
-              <span id="characters-count">00 PERSONAJES</span>
-            </div>
+        <div class="catalog-meta">
+          <p id="games-count" aria-live="polite">Cargando juegos…</p>
+          <label class="sort" for="game-sort">Ordenar
+            <select id="game-sort">
+              <option value="newest">Más recientes</option>
+              <option value="oldest">Más antiguos</option>
+              <option value="az">De la A a la Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+        <div class="empty" id="games-empty" hidden>
+          <p><b>No hay juegos con esa búsqueda.</b> Probá con otro nombre o volvé a ver todas las sagas.</p>
+          <button class="chip" id="clear-game-search" type="button">Ver todos los juegos</button>
+        </div>
+        <p class="footnote">Una selección de entregas de la serie principal y sus sagas derivadas. El año corresponde al primer lanzamiento. Las portadas provienen de <a href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a> y <a href="https://www.mariowiki.com/" target="_blank" rel="noopener noreferrer">Super Mario Wiki</a>; sus derechos pertenecen a Nintendo y a sus titulares.</p>
+      </div>
+    </section>
+
+    <!-- Personajes -->
+    <section class="cast" id="personajes" aria-labelledby="characters-title">
+      <div class="wrap">
+        <header class="section-head section-head-dark">
+          <h2 id="characters-title">Elegí un personaje</h2>
+          <p>Héroes, aliados, rivales y villanos. Tocá uno para abrir su ficha.</p>
+        </header>
+
+        <div class="toolbar toolbar-dark">
+          <label class="search" for="character-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <span class="visually-hidden">Buscar un personaje</span>
+            <input id="character-search" type="search" placeholder="Buscar un personaje" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="chips" id="character-filters" role="group" aria-label="Filtrar por tipo de personaje">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" data-filter="hero" aria-pressed="false">Héroes</button>
+            <button class="chip" type="button" data-filter="ally" aria-pressed="false">Aliados</button>
+            <button class="chip" type="button" data-filter="rival" aria-pressed="false">Rivales</button>
+            <button class="chip" type="button" data-filter="villain" aria-pressed="false">Villanos</button>
+            <button class="chip" type="button" data-filter="enemy" aria-pressed="false">Enemigos</button>
+          </div>
+        </div>
+
+        <div class="cast-layout">
+          <p class="roster-count" id="characters-count">Cargando personajes…</p>
+          <div class="roster">
             <div class="character-grid" id="character-grid"></div>
-            <div class="empty-state character-empty" id="characters-empty" hidden>
-              <span>?</span><b>NO HAY COINCIDENCIAS.</b><p>Probá otro nombre o categoría.</p>
+            <div class="empty empty-dark" id="characters-empty" hidden>
+              <p><b>Nadie coincide con esa búsqueda.</b> Probá con otro nombre o elegí otro tipo de personaje.</p>
             </div>
           </div>
 
-          <aside class="character-profile" id="character-profile" aria-live="polite" aria-label="Información del personaje seleccionado">
-            <div class="profile-topline"><span>FICHA DE PERSONAJE</span></div>
+          <aside class="profile" id="character-profile" aria-live="polite" aria-label="Ficha del personaje elegido">
             <div class="profile-art">
-              <div class="profile-art-grid"></div>
-              <div class="profile-orbit"></div>
-              <div class="profile-initials" id="profile-initials">M</div>
-              <img id="profile-image" src="" alt="" hidden>
-              <span class="profile-stamp">CHARACTER<br>FILE</span>
+              <div class="profile-scene" id="profile-scene"></div>
+              <div class="profile-ground" aria-hidden="true"></div>
             </div>
-            <div class="profile-copy">
-              <p class="profile-role" id="profile-role">HÉROE PRINCIPAL</p>
-              <h3 id="profile-name">MARIO</h3>
+            <div class="profile-body">
+              <p class="profile-role" id="profile-role">Héroe principal</p>
+              <h3 id="profile-name">Mario</h3>
               <p class="profile-bio" id="profile-bio"></p>
-              <div class="debut-card">
-                <span>PRIMERA APARICIÓN</span>
-                <strong id="profile-debut">Donkey Kong</strong>
-                <div><b id="profile-year">1981</b><small>JUEGO DE DEBUT</small></div>
+              <div class="debut">
+                <div>
+                  <p class="debut-label">Primera aparición</p>
+                  <p class="debut-game" id="profile-debut">Donkey Kong</p>
+                </div>
+                <p class="debut-year" id="profile-year">1981</p>
               </div>
-              <p class="profile-note">La primera aparición indica el juego en el que el personaje debutó, no necesariamente su primera aparición como personaje jugable.</p>
+              <p class="profile-note">Se cuenta el juego en el que el personaje debutó, no necesariamente el primero en el que se lo puede controlar.</p>
             </div>
           </aside>
         </div>
-        <p class="characters-footnote">Una selección amplia de personajes recurrentes y figuras clave de distintas sagas; no incluye cada enemigo menor, variante regional o personaje de una sola aparición. Las primeras apariciones se contrastaron con <a href="https://www.mariowiki.com/List_of_characters_by_first_appearance" target="_blank" rel="noopener noreferrer">el índice histórico de personajes</a>. Las ilustraciones se referencian desde <a href="https://www.mariowiki.com/" target="_blank" rel="noopener noreferrer">Super Mario Wiki</a> y Play Nintendo; sus derechos pertenecen a sus titulares.</p>
+
+        <p class="footnote footnote-dark">Una selección amplia de personajes recurrentes; no incluye cada enemigo menor ni variantes de una sola aparición. Las primeras apariciones se contrastaron con <a href="https://www.mariowiki.com/List_of_characters_by_first_appearance" target="_blank" rel="noopener noreferrer">el índice de personajes de Super Mario Wiki</a>. Las ilustraciones provienen de <a href="https://www.mariowiki.com/" target="_blank" rel="noopener noreferrer">Super Mario Wiki</a> y Play Nintendo; sus derechos pertenecen a sus titulares.</p>
       </div>
     </section>
 
-    <section class="archive-section" id="archivo">
-      <div class="archive-copy">
-        <p class="section-kicker">NOTA DEL ARCHIVO</p>
-        <h2>UNA HISTORIA<br>QUE SIGUE <em>EN JUEGO.</em></h2>
-        <p>Desde el arcade de 1981 hasta las nuevas aventuras, el universo de Mario no dejó de crecer. Este archivo es una guía independiente para recorrer sus juegos y conocer a quienes los habitan.</p>
+    <!-- Archivo: bajo tierra -->
+    <section class="archive" id="archivo" aria-labelledby="archive-title">
+      <div class="wrap archive-inner">
+        <div class="archive-copy">
+          <h2 id="archive-title">Una historia que sigue en juego.</h2>
+          <p>Del arcade de 1981 a las aventuras de hoy, el universo de Mario no dejó de crecer. Este archivo es una guía independiente para recorrer sus juegos y conocer a quienes los habitan.</p>
+        </div>
+        <dl class="stats">
+          <div><dt>Juegos en el archivo</dt><dd id="archive-game-total">00</dd></div>
+          <div><dt>Personajes con ficha</dt><dd id="archive-character-total">00</dd></div>
+          <div><dt>Años de historia</dt><dd>45</dd></div>
+        </dl>
       </div>
-      <div class="archive-stats">
-        <div><strong id="archive-game-total">00</strong><span>JUEGOS INDEXADOS</span></div>
-        <div><strong id="archive-character-total">00</strong><span>PERSONAJES</span></div>
-        <div><strong>45<span>+</span></strong><span>AÑOS DE HISTORIA</span></div>
-      </div>
-      <div class="archive-decoration" aria-hidden="true">★</div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#inicio">
-      <span class="brand-mark">M<span>!</span></span>
-      <span class="brand-name">MARIO <b>INDEX</b><small>THE MUSHROOM KINGDOM ARCHIVE</small></span>
-    </a>
-    <div class="footer-center">PROYECTO PERSONAL · ARCHIVO NO OFICIAL</div>
-    <div class="footer-right"><span>© <span id="current-year">2026</span> RODRI DEVELOPER</span><a href="#inicio">VOLVER ARRIBA ↑</a></div>
-    <p class="legal-note">Mario, sus personajes y videojuegos son propiedad de Nintendo y sus respectivos titulares. Este sitio es un proyecto de fan, sin afiliación ni respaldo oficial de Nintendo.</p>
+  <footer class="footer">
+    <div class="ground ground-footer" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-block q-block" aria-hidden="true"><b>?</b></span>
+        <span class="brand-name">Mario Index</span>
+      </a>
+      <p class="footer-credit">Proyecto personal de Rodri Developer, © <span id="current-year">2026</span>. Archivo no oficial.</p>
+      <a class="footer-top" href="#inicio">Volver arriba</a>
+      <p class="legal">Mario, sus personajes, ítems y videojuegos son marcas y obras de Nintendo y de sus respectivos titulares. Las ilustraciones y portadas se muestran enlazadas desde Nintendo, <a href="https://www.mariowiki.com/" target="_blank" rel="noopener noreferrer">Super Mario Wiki</a> y <a href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>. Este sitio es un proyecto de portfolio sin fines comerciales, sin afiliación ni respaldo oficial de Nintendo.</p>
+    </div>
   </footer>
 
   <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-game-title">
     <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
-    <div class="dialog-art" id="dialog-game-art"><span id="dialog-game-year"></span><b id="dialog-game-symbol">M</b></div>
-    <div class="dialog-copy">
-      <p class="section-kicker"><span>ARCHIVO DE JUEGO</span></p>
+    <div class="dialog-art" id="dialog-game-art">
+      <span class="dialog-mark" id="dialog-game-symbol">M</span>
+      <img class="dialog-figure" id="dialog-game-figure" src="" alt="" hidden>
+      <img class="dialog-box" id="dialog-game-box" src="" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.remove('has-box')">
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-year" id="dialog-game-year"></p>
       <h2 id="dialog-game-title">Juego</h2>
       <p class="dialog-description" id="dialog-game-description"></p>
-      <div class="dialog-facts"><div><span>LANZAMIENTO</span><b id="dialog-game-platform"></b></div><div><span>SAGA</span><b id="dialog-game-series"></b></div></div>
+      <div class="dialog-video-actions" id="dialog-video-actions" hidden>
+        <button class="btn btn-small btn-video" id="dialog-play" type="button">Ver tráiler oficial</button>
+        <p class="video-credit">Video: canal oficial de Nintendo en YouTube · <a id="dialog-video-link" href="#" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a></p>
+      </div>
+      <dl class="dialog-facts">
+        <div><dt>Plataforma</dt><dd id="dialog-game-platform"></dd></div>
+        <div><dt>Saga</dt><dd id="dialog-game-series"></dd></div>
+      </dl>
     </div>
   </dialog>
 
+  <script src="fx.js" defer></script>
+  <script src="covers.js" defer></script>
+  <script src="trailers.js" defer></script>
   <script src="index.js" defer></script>
 </body>
 </html>
